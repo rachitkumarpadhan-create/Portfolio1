@@ -399,9 +399,6 @@ export function ProjectsSection({
           >
             Projects
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm font-light leading-relaxed text-[#D7E2EA]/70 sm:text-base">
-            Scroll smoothly through each project card as the next stacks seamlessly over the previous one—or open any full Case Study &amp; 3D Concept modal.
-          </p>
         </FadeIn>
 
         {/* Scroll-Driven Sticky Stacking Card Deck */}

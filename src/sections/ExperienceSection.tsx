@@ -40,9 +40,6 @@ export function ExperienceSection({
           >
             Experience
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm font-light leading-relaxed text-[#0C0C0C]/65 sm:text-base">
-            Hover any milestone along the timeline to enlarge, or click to inspect full responsibilities and key outcomes.
-          </p>
         </FadeIn>
 
         {/* Scroll-Animated Vertical Timeline + Warm Amber/Copper Hover-Enlarge Cards */}

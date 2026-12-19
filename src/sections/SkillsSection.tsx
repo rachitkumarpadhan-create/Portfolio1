@@ -34,9 +34,6 @@ export function SkillsSection() {
               Skills
             </h2>
           </div>
-          <p className="max-w-md text-sm font-light leading-relaxed text-[#D7E2EA]/65 sm:text-base">
-            Hover over any capability card to enlarge and inspect all skills in that discipline.
-          </p>
         </FadeIn>
 
         {/* Uniform Equal-Size Cards — Hover to Enlarge */}
