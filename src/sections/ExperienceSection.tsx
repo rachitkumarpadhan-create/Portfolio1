@@ -163,17 +163,17 @@ export function ExperienceSection({
                         </span>
                       </div>
 
-                      <p className="max-w-2xl text-sm font-light leading-relaxed text-[#0C0C0C]/72 sm:text-base">
-                        {exp.summary}
-                      </p>
-
-                      {exp.outcomes && exp.outcomes.length > 0 ? (
-                        <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-[#7C2D12] sm:text-sm">
-                          {exp.outcomes.slice(0, 2).map((outcome) => (
-                            <span key={outcome}>— {outcome}</span>
-                          ))}
-                        </div>
-                      ) : null}
+                      <ul className="mt-1 space-y-2 text-sm font-light leading-relaxed text-[#0C0C0C]/78 sm:text-[15px]">
+                        {exp.responsibilityGroups[0]?.points.map((point) => (
+                          <li key={point} className="flex items-start gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B45309]"
+                            />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
 
                       <div className="mt-1 flex flex-wrap items-center justify-between gap-3 border-t border-[#0C0C0C]/10 pt-3 text-xs text-[#0C0C0C]/55">
                         <span className="font-light">{exp.skills.join(' · ')}</span>

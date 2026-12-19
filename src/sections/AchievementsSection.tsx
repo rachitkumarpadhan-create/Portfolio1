@@ -38,18 +38,17 @@ export function AchievementsSection() {
                   }`}
                 >
                   <div>
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className="text-4xl font-black leading-none tracking-tight text-[#646973] tabular-nums sm:text-5xl">
-                        {item.number}
-                      </span>
-                      <span className="text-right text-xs font-semibold uppercase tracking-widest text-[#BBCCD7] tabular-nums sm:text-sm">
-                        {item.metric}
-                      </span>
-                    </div>
+                    <span className="text-4xl font-black leading-none tracking-tight text-[#646973] tabular-nums sm:text-5xl">
+                      {item.number}
+                    </span>
 
-                    <h3 className="mt-6 text-xl font-bold uppercase leading-snug tracking-tight text-[#D7E2EA] sm:text-2xl">
+                    <h3 className="mt-6 text-xl font-bold leading-snug tracking-tight text-[#D7E2EA] sm:text-2xl">
                       {item.title}
                     </h3>
+
+                    <p className="mt-2 text-xs font-semibold tracking-wide text-[#BBCCD7] sm:text-sm">
+                      {item.metric}
+                    </p>
                   </div>
 
                   <p className="mt-4 text-sm font-light leading-relaxed text-[#D7E2EA]/75 sm:text-base">

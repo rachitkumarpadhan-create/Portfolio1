@@ -138,7 +138,7 @@ function StackedProjectCard({
                   {project.highlightBadge || project.category}
                 </p>
                 <h3
-                  className="mt-1 font-black uppercase leading-tight tracking-tight text-[#D7E2EA]"
+                  className="font-inter mt-1 font-black uppercase leading-tight tracking-tight text-[#D7E2EA]"
                   style={{ fontSize: 'clamp(1.4rem, 2.8vw, 2.35rem)' }}
                 >
                   {project.title}
@@ -193,34 +193,35 @@ function StackedProjectCard({
                 {project.problemBody}
               </p>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-widest text-[#BBCCD7]/85">
-                    {project.conceptHeading}
-                  </h4>
-                  <ul className="mt-2 space-y-1 text-xs font-light text-[#D7E2EA]/75 sm:text-sm">
-                    {project.conceptBullets.slice(0, 3).map((item) => (
-                      <li key={item} className="flex gap-2">
-                        <span className="text-[#646973]">—</span>
-                        <span>{item}</span>
+              <div>
+                <h4 className="text-xs font-semibold uppercase tracking-widest text-[#BBCCD7]/85">
+                  {project.conceptHeading}
+                </h4>
+                <ul className="mt-2.5 space-y-2 text-xs font-light leading-relaxed text-[#D7E2EA]/80 sm:text-sm">
+                  {project.conceptBullets.map((item) => {
+                    const colonIdx = item.indexOf(':');
+                    const hasLabel = colonIdx > 0 && colonIdx < 28;
+                    return (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span aria-hidden="true" className="mt-[2px] text-[#BBCCD7]">
+                          ·
+                        </span>
+                        <span>
+                          {hasLabel ? (
+                            <>
+                              <strong className="font-semibold text-[#D7E2EA]">
+                                {item.slice(0, colonIdx + 1)}
+                              </strong>
+                              {item.slice(colonIdx + 1)}
+                            </>
+                          ) : (
+                            item
+                          )}
+                        </span>
                       </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-widest text-[#BBCCD7]/85">
-                    {project.contributionHeading}
-                  </h4>
-                  <ul className="mt-2 space-y-1 text-xs font-light text-[#D7E2EA]/75 sm:text-sm">
-                    {project.contributionBullets.slice(0, 3).map((item) => (
-                      <li key={item} className="flex gap-2">
-                        <span className="text-[#646973]">—</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                    );
+                  })}
+                </ul>
               </div>
             </div>
 

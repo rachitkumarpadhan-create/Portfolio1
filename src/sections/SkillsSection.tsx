@@ -9,6 +9,7 @@ const SKILL_CARD_TONES = [
   '#F5EFE6',
   '#EFE6D8',
   '#E8DBC8',
+  '#DFCFBA',
 ] as const;
 
 export function SkillsSection() {
@@ -40,7 +41,7 @@ export function SkillsSection() {
 
         {/* Uniform Equal-Size Cards — Hover to Enlarge */}
         <div
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           onMouseLeave={() => setHoveredCode(null)}
         >
           {SKILL_GROUPS.map((group, idx) => {
@@ -55,9 +56,9 @@ export function SkillsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '40px', amount: 0.1 }}
                 animate={{
-                  scale: isHovered ? 1.08 : isDimmed ? 0.96 : 1,
-                  y: isHovered ? -10 : 0,
-                  opacity: isDimmed ? 0.62 : 1,
+                  scale: isHovered ? 1.05 : isDimmed ? 0.97 : 1,
+                  y: isHovered ? -8 : 0,
+                  opacity: isDimmed ? 0.65 : 1,
                 }}
                 transition={{
                   opacity: { duration: 0.35, delay: hoveredCode ? 0 : idx * 0.08 },
@@ -72,17 +73,17 @@ export function SkillsSection() {
                   zIndex: isHovered ? 20 : 1,
                   backgroundColor: cardBg,
                 }}
-                className={`relative flex h-full min-h-[290px] flex-col rounded-[28px] border p-7 outline-none transition-shadow duration-300 ${
+                className={`font-inter relative flex h-full flex-col rounded-[28px] border p-7 outline-none transition-shadow duration-300 sm:p-8 ${
                   isHovered
                     ? 'border-black/25 shadow-[0_28px_64px_rgba(0,0,0,0.48)]'
                     : 'border-black/10 shadow-[0_12px_32px_rgba(0,0,0,0.24)]'
                 }`}
               >
-                <h3 className="flex min-h-[3.25rem] items-end border-b border-black/12 pb-3.5 text-base font-bold uppercase leading-snug tracking-wide text-[#0C0C0C]">
+                <h3 className="flex min-h-[3rem] items-end border-b border-black/12 pb-3.5 text-base font-bold uppercase leading-snug tracking-wide text-[#0C0C0C] sm:text-[17px]">
                   {group.title}
                 </h3>
 
-                <ul className="mt-5 flex flex-1 flex-col justify-start space-y-2.5 text-[13px] font-normal leading-snug text-[#0C0C0C]/85">
+                <ul className="mt-5 flex flex-1 flex-col justify-start space-y-2.5 text-sm font-normal leading-snug text-[#0C0C0C]/85">
                   {group.skills.map((skill) => (
                     <li key={skill} className="flex items-start gap-2.5">
                       <span
