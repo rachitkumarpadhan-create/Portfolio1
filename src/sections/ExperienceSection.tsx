@@ -30,7 +30,7 @@ export function ExperienceSection({
   return (
     <section
       id="experience"
-      className="relative w-full rounded-t-[40px] bg-white px-5 pb-28 pt-20 text-[#0C0C0C] sm:rounded-t-[50px] sm:px-8 sm:pb-36 sm:pt-24 md:rounded-t-[60px] md:px-10 md:pb-44 md:pt-32"
+      className="relative z-10 w-full rounded-[40px] bg-white px-5 pb-28 pt-20 text-[#0C0C0C] sm:rounded-[50px] sm:px-8 sm:pb-36 sm:pt-24 md:rounded-[60px] md:px-10 md:pb-44 md:pt-32"
     >
       <div className="mx-auto max-w-5xl">
         <FadeIn delay={0} y={36} className="mb-14 text-center sm:mb-20 md:mb-24">

@@ -62,6 +62,10 @@
   line-height: 0.98;
 }
 
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
 .contact-pill-btn {
   background: linear-gradient(123deg, #18011f 7%, #b600a8 37%, #7621b0 72%, #be4c00 100%);
   box-shadow: 0px 4px 4px rgba(181, 1, 167, 0.25), 4px 4px 12px #7721b1 inset;

@@ -7,7 +7,6 @@ import {
   X,
 } from 'lucide-react';
 import { FadeIn } from '../components/FadeIn';
-import { HeroAmbientCanvas } from '../components/HeroAmbientCanvas';
 import { Magnet } from '../components/Magnet';
 import { PROFILE } from '../data/rachitData';
 import type { StaticMediaItem } from '../data/siteAssets';
@@ -74,11 +73,9 @@ export function HeroSection({
   return (
     <section
       id="home"
-      className="relative flex min-h-screen w-full flex-col justify-between bg-[#0C0C0C]"
+      className="relative z-10 flex min-h-screen w-full flex-col justify-between bg-transparent"
       style={{ overflowX: 'clip' }}
     >
-      {/* Subtle Three.js ambient orbital geometry & spatial depth */}
-      <HeroAmbientCanvas />
 
       {/* Top Navigation */}
       <FadeIn delay={0} y={-18} as="header" className="relative z-30 w-full">
@@ -139,7 +136,7 @@ export function HeroSection({
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 items-center px-6 py-8 md:px-10 md:py-10">
         <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 xl:gap-16">
           {/* Left Editorial Column: Headline, Subtitle, Identity, Pills & Actions */}
-          <div className="flex min-w-0 flex-col">
+          <div className="flex min-w-0 flex-col lg:-mt-6">
             {/* Massive Display Lockup */}
             <FadeIn delay={0.12} y={36} className="w-full overflow-hidden">
               <h1
@@ -151,7 +148,7 @@ export function HeroSection({
             </FadeIn>
 
             {/* Rotating Positioning Subtitle */}
-            <FadeIn delay={0.22} y={20} className="mt-3 min-h-[2.2rem] sm:mt-4 sm:min-h-[2.5rem]">
+            <FadeIn delay={0.22} y={20} className="mt-5 min-h-[2.2rem] sm:mt-6 sm:min-h-[2.5rem]">
               <AnimatePresence mode="wait">
                 <motion.p
                   key={subtitleIdx}
@@ -168,7 +165,7 @@ export function HeroSection({
             </FadeIn>
 
             {/* Identity & Discipline Pills */}
-            <FadeIn delay={0.3} y={20} className="mt-7 sm:mt-8">
+            <FadeIn delay={0.3} y={20} className="mt-10 sm:mt-12">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold uppercase tracking-widest text-[#F8FAFC] sm:text-base">
                 <span>IIT ISM Dhanbad &rsquo;28</span>
               </div>

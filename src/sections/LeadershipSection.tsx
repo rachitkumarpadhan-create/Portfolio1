@@ -65,7 +65,7 @@ export function LeadershipSection({
   return (
     <section
       id="leadership"
-      className="relative w-full border-t border-[#D7E2EA]/12 bg-[#0C0C0C] px-6 py-24 sm:px-8 md:px-10 md:py-32"
+      className="relative z-10 w-full border-t border-[#D7E2EA]/12 bg-transparent px-6 py-24 sm:px-8 md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <FadeIn delay={0} y={30} className="mb-14">

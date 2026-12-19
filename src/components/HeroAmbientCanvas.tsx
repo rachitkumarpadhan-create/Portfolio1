@@ -154,15 +154,6 @@ export function HeroAmbientCanvas() {
     };
     window.addEventListener('mousemove', onPointerMove, { passive: true });
 
-    let isVisible = true;
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { threshold: 0.05 },
-    );
-    io.observe(container);
-
     let disposed = false;
     let frameId = 0;
     let timerId = 0;
@@ -177,11 +168,6 @@ export function HeroAmbientCanvas() {
 
     const renderFrame = () => {
       if (disposed) return;
-
-      if (!isVisible) {
-        timerId = window.setTimeout(renderFrame, 250);
-        return;
-      }
 
       const delta = Math.min(clock.getDelta(), 0.05);
       if (!prefersReducedMotion) {
@@ -212,7 +198,6 @@ export function HeroAmbientCanvas() {
       disposed = true;
       cancelAnimationFrame(frameId);
       clearTimeout(timerId);
-      io.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener('mousemove', onPointerMove);
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
@@ -229,7 +214,7 @@ export function HeroAmbientCanvas() {
     <div
       ref={mountRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 opacity-75"
+      className="pointer-events-none fixed inset-0 z-0 opacity-75"
     />
   );
 }

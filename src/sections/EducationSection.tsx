@@ -21,10 +21,10 @@ export function EducationSection() {
   return (
     <section
       id="education"
-      className="relative w-full border-t border-[#D7E2EA]/12 bg-[#0C0C0C] px-6 py-24 sm:px-8 md:px-10 md:py-32"
+      className="relative z-10 w-full border-t border-[#D7E2EA]/12 bg-transparent px-6 py-14 sm:px-8 md:px-10 md:py-20"
     >
       <div className="mx-auto max-w-6xl">
-        <FadeIn delay={0} y={36} className="mb-14">
+        <FadeIn delay={0} y={36} className="mb-8">
           <h2
             className="hero-heading section-heading-font font-bold"
             style={{ fontSize: 'clamp(2.6rem, 8.6vw, 110px)' }}
@@ -42,7 +42,7 @@ export function EducationSection() {
               onMouseLeave={() => setIsCardHovered(false)}
               whileHover={{ y: -6, scale: 1.012 }}
               transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-              className="relative h-full overflow-hidden rounded-[36px] border border-[#D7E2EA]/25 bg-[#101218] p-7 transition-colors duration-300 hover:border-[#BBCCD7]/55 sm:p-10"
+              className="font-inter relative overflow-hidden rounded-[32px] border border-[#D7E2EA]/25 bg-[#101218] p-5 transition-colors duration-300 hover:border-[#BBCCD7]/55 sm:p-7"
             >
               {/* Subtle cursor-following radial spotlight */}
               <div
@@ -56,7 +56,7 @@ export function EducationSection() {
 
               <div className="relative z-10 flex h-full flex-col justify-between">
                 <div>
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#D7E2EA]/12 pb-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#D7E2EA]/12 pb-4">
                     <div>
                       <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#BBCCD7]/75">
                         <GraduationCap className="h-4 w-4" />
@@ -76,7 +76,7 @@ export function EducationSection() {
                   </div>
 
                   {/* Interactive Tab Switcher inside Card */}
-                  <div className="mt-6 flex flex-wrap gap-2">
+                  <div className="mt-4 flex flex-wrap gap-2">
                     {(
                       [
                         { id: 'overview', label: 'Overview', icon: BookOpen },
@@ -111,7 +111,7 @@ export function EducationSection() {
                   </div>
 
                   {/* Animated Tab Body */}
-                  <div className="mt-6 min-h-[140px]">
+                  <div className="mt-4">
                     <AnimatePresence mode="wait">
                       {activeTab === 'overview' ? (
                         <motion.div
@@ -123,9 +123,6 @@ export function EducationSection() {
                         >
                           <p className="text-sm font-light leading-relaxed text-[#D7E2EA]/85 sm:text-base">
                             {EDUCATION_DATA.overview}
-                          </p>
-                          <p className="mt-4 text-xs font-medium uppercase tracking-widest text-[#BBCCD7]/75">
-                            Click the tabs above to explore coursework &amp; interdisciplinary tracks
                           </p>
                         </motion.div>
                       ) : activeTab === 'academic' ? (

@@ -388,7 +388,7 @@ export function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative z-10 w-full border-t border-[#D7E2EA]/12 bg-[#0C0C0C] px-5 py-24 sm:px-8 md:px-10 md:py-32"
+      className="relative z-10 w-full border-t border-[#D7E2EA]/12 bg-transparent px-5 py-24 sm:px-8 md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <FadeIn delay={0} y={36} className="mb-16 text-center sm:mb-20">

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ContactModal, type ContactPreset } from './components/ContactModal';
 import { ExperienceDetailModal } from './components/ExperienceDetailModal';
+import { HeroAmbientCanvas } from './components/HeroAmbientCanvas';
 import { ProjectCaseStudyModal } from './components/ProjectCaseStudyModal';
 import type {
   ExperienceItem,
@@ -37,9 +38,12 @@ export default function App() {
 
   return (
     <main
-      className="min-h-screen w-full bg-[#0C0C0C] text-[#D7E2EA]"
+      className="relative min-h-screen w-full bg-[#0C0C0C] text-[#D7E2EA]"
       style={{ overflowX: 'clip' }}
     >
+      {/* Fixed 3D orbital background that stays in place while dark sections scroll over it */}
+      <HeroAmbientCanvas />
+
       <HeroSection
         portrait={SITE_ASSETS.portrait}
         resumePdf={SITE_ASSETS.resumePdf}

@@ -6,7 +6,7 @@ export function AchievementsSection() {
   return (
     <section
       id="achievements"
-      className="relative z-10 -mt-10 w-full rounded-t-[40px] bg-[#0C0C0C] px-6 py-24 sm:-mt-12 sm:rounded-t-[50px] sm:px-8 md:-mt-14 md:rounded-t-[60px] md:px-10 md:py-32"
+      className="relative z-10 w-full bg-transparent px-6 py-24 sm:px-8 md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <FadeIn delay={0} y={36} className="mb-16 sm:mb-20">

@@ -79,7 +79,7 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="relative w-full border-t border-[#D7E2EA]/12 bg-[#0C0C0C] px-6 pb-12 pt-24 sm:px-8 md:px-10 md:pt-32"
+      className="relative z-10 w-full border-t border-[#D7E2EA]/12 bg-transparent px-6 pb-12 pt-24 sm:px-8 md:px-10 md:pt-32"
     >
       <div className="mx-auto max-w-6xl">
         <FadeIn delay={0} y={36} className="text-center">
