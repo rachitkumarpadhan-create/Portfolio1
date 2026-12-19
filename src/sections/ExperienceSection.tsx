@@ -7,10 +7,10 @@ import {
   type AssetGalleryKey,
   type ExperienceItem,
 } from '../data/rachitData';
-import type { ResolvedMediaItem } from '../hooks/usePortfolioAssets';
+import type { StaticMediaItem } from '../data/siteAssets';
 
 interface ExperienceSectionProps {
-  galleries: Record<AssetGalleryKey, ResolvedMediaItem[]>;
+  galleries: Record<AssetGalleryKey, StaticMediaItem[]>;
   onSelectExperience: (exp: ExperienceItem) => void;
 }
 
@@ -41,7 +41,7 @@ export function ExperienceSection({
             Experience
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm font-light leading-relaxed text-[#0C0C0C]/65 sm:text-base">
-            Hover any milestone along the timeline to enlarge, or click to inspect full responsibilities, verified outcomes, and uploaded artifacts.
+            Hover any milestone along the timeline to enlarge, or click to inspect full responsibilities and key outcomes.
           </p>
         </FadeIn>
 
@@ -179,7 +179,7 @@ export function ExperienceSection({
                         <span className="font-light">{exp.skills.join(' · ')}</span>
                         {mediaCount > 0 ? (
                           <span className="font-medium uppercase tracking-wider text-[#B45309] tabular-nums">
-                            {mediaCount} uploaded {mediaCount === 1 ? 'artifact' : 'artifacts'}
+                            {mediaCount} {mediaCount === 1 ? 'artifact' : 'artifacts'}
                           </span>
                         ) : null}
                       </div>

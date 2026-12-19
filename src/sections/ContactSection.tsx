@@ -8,14 +8,12 @@ import {
 } from 'lucide-react';
 import { FadeIn } from '../components/FadeIn';
 import { PROFILE } from '../data/rachitData';
-import type { ResolvedMediaItem } from '../hooks/usePortfolioAssets';
-import type { PortfolioLinks } from '../store/assetVault';
+import type { SiteLinks, StaticMediaItem } from '../data/siteAssets';
 
 interface ContactSectionProps {
-  links: PortfolioLinks;
-  resumePdf: ResolvedMediaItem | null;
+  links: SiteLinks;
+  resumePdf: StaticMediaItem | null;
   onOpenContactModal: () => void;
-  onOpenAssetManager: (focusTab?: string) => void;
 }
 
 function LinkedInLogo({ className = 'h-4 w-4' }: { className?: string }) {
@@ -48,7 +46,6 @@ export function ContactSection({
   links,
   resumePdf,
   onOpenContactModal,
-  onOpenAssetManager,
 }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
 
@@ -69,7 +66,11 @@ export function ContactSection({
       a.download = resumePdf.name || 'Rachit_Kumar_Padhan_Resume.pdf';
       a.click();
     } else {
-      onOpenAssetManager('personal');
+      const link = document.createElement('a');
+      link.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+        'Resume Request — Rachit Kumar Padhan',
+      )}`;
+      link.click();
     }
   };
 
@@ -115,16 +116,7 @@ export function ContactSection({
               <span>Connect on LinkedIn</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
-          ) : (
-            <button
-              type="button"
-              onClick={() => onOpenAssetManager('personal')}
-              className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border-2 border-[#D7E2EA] px-7 py-3 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA]/10 sm:text-sm"
-            >
-              <LinkedInLogo className="h-4 w-4 text-[#0A66C2]" />
-              <span>Connect on LinkedIn (Add URL)</span>
-            </button>
-          )}
+          ) : null}
 
           <button
             type="button"
@@ -199,13 +191,9 @@ export function ContactSection({
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" />
               </a>
             ) : (
-              <button
-                type="button"
-                onClick={() => onOpenAssetManager('personal')}
-                className="w-fit cursor-pointer text-left text-sm font-medium text-[#BBCCD7] hover:underline"
-              >
-                Add LinkedIn URL
-              </button>
+              <span className="text-sm font-medium text-[#D7E2EA]/65">
+                LinkedIn Profile
+              </span>
             )}
             <span className="text-xs font-light text-[#D7E2EA]/55">Professional Networking</span>
           </div>
@@ -224,7 +212,7 @@ export function ContactSection({
               <span>Download Resume</span>
             </button>
             <span className="text-xs font-light text-[#D7E2EA]/55">
-              {resumePdf ? resumePdf.name : 'Upload PDF to enable download'}
+              {resumePdf ? resumePdf.name : 'Request via email'}
             </span>
           </div>
         </FadeIn>

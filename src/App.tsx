@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import { AssetManagerDrawer } from './components/AssetManagerDrawer';
 import { ContactModal, type ContactPreset } from './components/ContactModal';
 import { ExperienceDetailModal } from './components/ExperienceDetailModal';
 import { ProjectCaseStudyModal } from './components/ProjectCaseStudyModal';
 import type {
-  AssetGalleryKey,
   ExperienceItem,
   ProjectCaseStudy,
 } from './data/rachitData';
-import { usePortfolioAssets } from './hooks/usePortfolioAssets';
+import { SITE_ASSETS } from './data/siteAssets';
 import { AchievementsSection } from './sections/AchievementsSection';
 import { ContactSection } from './sections/ContactSection';
 import { EducationSection } from './sections/EducationSection';
@@ -19,22 +17,14 @@ import { ProjectsSection } from './sections/ProjectsSection';
 import { SkillsSection } from './sections/SkillsSection';
 
 export default function App() {
-  const assets = usePortfolioAssets();
   const [activeExperience, setActiveExperience] = useState<ExperienceItem | null>(null);
   const [activeProject, setActiveProject] = useState<ProjectCaseStudy | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactPreset, setContactPreset] = useState<ContactPreset | null>(null);
-  const [assetDrawerOpen, setAssetDrawerOpen] = useState(false);
-  const [assetFocus, setAssetFocus] = useState<string | null>(null);
 
   const openContact = (preset: ContactPreset | null = null) => {
     setContactPreset(preset);
     setContactOpen(true);
-  };
-
-  const openAssetManager = (focus: string | AssetGalleryKey = 'personal') => {
-    setAssetFocus(focus);
-    setAssetDrawerOpen(true);
   };
 
   const handleDiscussProject = (project: ProjectCaseStudy) => {
@@ -51,10 +41,9 @@ export default function App() {
       style={{ overflowX: 'clip' }}
     >
       <HeroSection
-        portrait={assets.portrait}
-        resumePdf={assets.resumePdf}
+        portrait={SITE_ASSETS.portrait}
+        resumePdf={SITE_ASSETS.resumePdf}
         onOpenContact={() => openContact()}
-        onOpenAssetManager={openAssetManager}
       />
 
       <EducationSection />
@@ -62,46 +51,41 @@ export default function App() {
       <SkillsSection />
 
       <ExperienceSection
-        galleries={assets.galleries}
+        galleries={SITE_ASSETS.galleries}
         onSelectExperience={(exp) => setActiveExperience(exp)}
       />
 
       <AchievementsSection />
 
       <ProjectsSection
-        galleries={assets.galleries}
+        galleries={SITE_ASSETS.galleries}
         onSelectProject={(project) => setActiveProject(project)}
-        onOpenAssetSlot={(slot) => openAssetManager(slot)}
       />
 
       <LeadershipSection
-        educationMedia={assets.galleries.education}
-        onOpenAssetManager={openAssetManager}
+        educationMedia={SITE_ASSETS.galleries.education}
       />
 
       <ContactSection
-        links={assets.links}
-        resumePdf={assets.resumePdf}
+        links={SITE_ASSETS.links}
+        resumePdf={SITE_ASSETS.resumePdf}
         onOpenContactModal={() => openContact()}
-        onOpenAssetManager={openAssetManager}
       />
 
       <ExperienceDetailModal
         experience={activeExperience}
         media={
           activeExperience?.assetSlot
-            ? assets.galleries[activeExperience.assetSlot]
+            ? SITE_ASSETS.galleries[activeExperience.assetSlot]
             : []
         }
         onClose={() => setActiveExperience(null)}
-        onOpenAssetSlot={(slot) => openAssetManager(slot)}
       />
 
       <ProjectCaseStudyModal
         project={activeProject}
-        media={activeProject ? assets.galleries[activeProject.assetSlot] : []}
+        media={activeProject ? SITE_ASSETS.galleries[activeProject.assetSlot] : []}
         onClose={() => setActiveProject(null)}
-        onOpenAssetSlot={(slot) => openAssetManager(slot)}
         onDiscussProject={handleDiscussProject}
       />
 
@@ -109,13 +93,6 @@ export default function App() {
         isOpen={contactOpen}
         preset={contactPreset}
         onClose={() => setContactOpen(false)}
-      />
-
-      <AssetManagerDrawer
-        isOpen={assetDrawerOpen}
-        initialFocus={assetFocus}
-        assets={assets}
-        onClose={() => setAssetDrawerOpen(false)}
       />
     </main>
   );

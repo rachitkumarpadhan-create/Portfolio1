@@ -5,7 +5,6 @@ import {
   ExternalLink,
   FileText,
   Images,
-  Upload,
   X,
 } from 'lucide-react';
 import { Studio3DViewport } from './Studio3DViewport';
@@ -15,14 +14,13 @@ import {
   type StudioCameraId,
   type StudioFinishId,
 } from '../data/portfolioData';
-import type { AssetGalleryKey, ProjectCaseStudy } from '../data/rachitData';
-import type { ResolvedMediaItem } from '../hooks/usePortfolioAssets';
+import type { ProjectCaseStudy } from '../data/rachitData';
+import type { StaticMediaItem } from '../data/siteAssets';
 
 interface ProjectCaseStudyModalProps {
   project: ProjectCaseStudy | null;
-  media: ResolvedMediaItem[];
+  media: StaticMediaItem[];
   onClose: () => void;
-  onOpenAssetSlot: (slot: AssetGalleryKey) => void;
   onDiscussProject: (project: ProjectCaseStudy) => void;
 }
 
@@ -30,7 +28,6 @@ export function ProjectCaseStudyModal({
   project,
   media,
   onClose,
-  onOpenAssetSlot,
   onDiscussProject,
 }: ProjectCaseStudyModalProps) {
   const [tab, setTab] = useState<'evidence' | '3d'>('evidence');
@@ -46,8 +43,8 @@ export function ProjectCaseStudyModal({
     setExploded(0);
     setCameraId('hero');
     setCameraNonce((n) => n + 1);
-    const hasUploadedImages = media.some((m) => !m.isPdf);
-    setTab(hasUploadedImages || !project.modelId ? 'evidence' : '3d');
+    const hasMedia = media.length > 0;
+    setTab(hasMedia || !project.modelId ? 'evidence' : '3d');
     if (project.modelId) {
       const spec = STUDIO_MODELS.find((m) => m.id === project.modelId);
       setFinishId(spec?.defaultFinish ?? 'titanium');
@@ -95,23 +92,23 @@ export function ProjectCaseStudyModal({
           <X className="h-5 w-5" />
         </button>
 
-        {/* Left Stage: Real Uploaded Media OR Conceptual 3D Viewer */}
+        {/* Left Stage: Bundled Media Gallery OR Interactive 3D Concept */}
         <div className="relative flex min-h-[340px] flex-col bg-[#0C0C0C] sm:min-h-[420px] lg:min-h-[620px]">
-          <div className="absolute left-4 top-4 z-20 flex items-center gap-1 rounded-xl border border-[#D7E2EA]/18 bg-[#101116]/95 p-1">
-            <button
-              type="button"
-              onClick={() => setTab('evidence')}
-              className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium uppercase tracking-wider transition-colors ${
-                tab === 'evidence'
-                  ? 'bg-[#D7E2EA] text-[#0C0C0C]'
-                  : 'text-[#D7E2EA]/70 hover:text-[#D7E2EA]'
-              }`}
-            >
-              <Images className="h-3.5 w-3.5" />
-              <span>Artifacts ({media.length})</span>
-            </button>
+          {media.length > 0 && project.modelId ? (
+            <div className="absolute left-4 top-4 z-20 flex items-center gap-1 rounded-xl border border-[#D7E2EA]/18 bg-[#101116]/95 p-1">
+              <button
+                type="button"
+                onClick={() => setTab('evidence')}
+                className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium uppercase tracking-wider transition-colors ${
+                  tab === 'evidence'
+                    ? 'bg-[#D7E2EA] text-[#0C0C0C]'
+                    : 'text-[#D7E2EA]/70 hover:text-[#D7E2EA]'
+                }`}
+              >
+                <Images className="h-3.5 w-3.5" />
+                <span>Media ({media.length})</span>
+              </button>
 
-            {project.modelId ? (
               <button
                 type="button"
                 onClick={() => setTab('3d')}
@@ -124,8 +121,8 @@ export function ProjectCaseStudyModal({
                 <Box className="h-3.5 w-3.5" />
                 <span>3D Concept</span>
               </button>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
 
           {tab === '3d' && project.modelId ? (
             <>
@@ -186,7 +183,11 @@ export function ProjectCaseStudyModal({
               </div>
             </>
           ) : (
-            <div className="flex h-full flex-1 flex-col justify-between p-5 pt-16">
+            <div
+              className={`flex h-full flex-1 flex-col justify-between p-5 ${
+                media.length > 0 && project.modelId ? 'pt-16' : 'pt-5'
+              }`}
+            >
               {activeMedia ? (
                 <>
                   <div className="flex flex-1 items-center justify-center overflow-hidden rounded-2xl border border-[#D7E2EA]/12 bg-[#121419]">
@@ -212,19 +213,11 @@ export function ProjectCaseStudyModal({
                     )}
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mt-4 flex items-center justify-between gap-2">
                     <p className="text-xs font-light text-[#D7E2EA]/75">{activeMedia.caption}</p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onClose();
-                        onOpenAssetSlot(project.assetSlot);
-                      }}
-                      className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#BBCCD7] hover:underline"
-                    >
-                      <Upload className="h-3.5 w-3.5" />
-                      <span>Manage Files</span>
-                    </button>
+                    <span className="text-[11px] font-medium uppercase tracking-widest text-[#646973] tabular-nums">
+                      {selectedMediaIdx + 1} / {media.length}
+                    </span>
                   </div>
 
                   {media.length > 1 ? (
@@ -257,29 +250,27 @@ export function ProjectCaseStudyModal({
                   ) : null}
                 </>
               ) : (
-                <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-[#D7E2EA]/20 bg-[#111318] p-8 text-center">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-[#BBCCD7]">
-                    Authentic Media Slot — {project.title}
-                  </p>
-                  <p className="mt-2 max-w-sm text-sm font-light leading-relaxed text-[#D7E2EA]/65">
-                    No fabricated screenshots are shown. Upload your actual project materials to display them here:
-                  </p>
-                  <ul className="mt-4 space-y-1 text-xs font-light text-[#D7E2EA]/60">
-                    {project.assetChecklist.map((item) => (
-                      <li key={item}>· {item}</li>
-                    ))}
-                  </ul>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenAssetSlot(project.assetSlot);
-                    }}
-                    className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D7E2EA]/40 px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA] hover:text-[#0C0C0C]"
-                  >
-                    <Upload className="h-3.5 w-3.5" />
-                    <span>Upload Project Media</span>
-                  </button>
+                <div className="flex flex-1 flex-col justify-between rounded-2xl border border-[#D7E2EA]/14 bg-gradient-to-br from-[#151822] via-[#101218] to-[#0C0C0C] p-8">
+                  <div className="flex items-center justify-between text-xs font-medium uppercase tracking-widest text-[#BBCCD7]/70">
+                    <span>Case Study Snapshot</span>
+                    <span className="tabular-nums">Project {project.number}</span>
+                  </div>
+
+                  <div className="my-auto py-8">
+                    <p className="text-xs font-medium uppercase tracking-widest text-[#BBCCD7]/65">
+                      {project.category}
+                    </p>
+                    <h4 className="hero-heading mt-3 text-4xl font-black uppercase leading-tight tracking-tight sm:text-5xl">
+                      {project.title}
+                    </h4>
+                    <p className="mt-4 max-w-md text-sm font-light leading-relaxed text-[#D7E2EA]/80 sm:text-base">
+                      {project.demonstrates[0]}
+                    </p>
+                  </div>
+
+                  <div className="border-t border-[#D7E2EA]/12 pt-4 text-xs font-light uppercase tracking-widest text-[#D7E2EA]/55">
+                    {project.subtitle}
+                  </div>
                 </div>
               )}
             </div>

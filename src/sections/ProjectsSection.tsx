@@ -13,7 +13,6 @@ import {
   ChevronUp,
   ExternalLink,
   FileText,
-  Upload,
 } from 'lucide-react';
 import { FadeIn } from '../components/FadeIn';
 import {
@@ -21,12 +20,11 @@ import {
   type AssetGalleryKey,
   type ProjectCaseStudy,
 } from '../data/rachitData';
-import type { ResolvedMediaItem } from '../hooks/usePortfolioAssets';
+import type { StaticMediaItem } from '../data/siteAssets';
 
 interface ProjectsSectionProps {
-  galleries: Record<AssetGalleryKey, ResolvedMediaItem[]>;
+  galleries: Record<AssetGalleryKey, StaticMediaItem[]>;
   onSelectProject: (project: ProjectCaseStudy) => void;
-  onOpenAssetSlot: (slot: AssetGalleryKey) => void;
 }
 
 interface StackedProjectCardProps {
@@ -34,11 +32,10 @@ interface StackedProjectCardProps {
   index: number;
   total: number;
   progress: MotionValue<number>;
-  media: ResolvedMediaItem[];
+  media: StaticMediaItem[];
   isExpanded: boolean;
   onToggleExpand: () => void;
   onSelectProject: (project: ProjectCaseStudy) => void;
-  onOpenAssetSlot: (slot: AssetGalleryKey) => void;
 }
 
 function StackedProjectCard({
@@ -50,7 +47,6 @@ function StackedProjectCard({
   isExpanded,
   onToggleExpand,
   onSelectProject,
-  onOpenAssetSlot,
 }: StackedProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [spotPos, setSpotPos] = useState({ x: 50, y: 50 });
@@ -228,7 +224,7 @@ function StackedProjectCard({
               </div>
             </div>
 
-            {/* Right: Authentic Media Preview / Editable Slot */}
+            {/* Right: Bundled Project Media OR Clean Key Takeaway Snapshot */}
             <div className="flex flex-col justify-between rounded-[24px] border border-[#D7E2EA]/15 bg-[#0B0C10] p-5">
               {imageMedia.length > 0 ? (
                 <div>
@@ -249,7 +245,7 @@ function StackedProjectCard({
               ) : media.length > 0 ? (
                 <div className="flex flex-col gap-2">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[#BBCCD7]">
-                    Attached Documents
+                    Project Documents
                   </p>
                   {media.slice(0, 2).map((doc) => (
                     <a
@@ -266,29 +262,34 @@ function StackedProjectCard({
                 </div>
               ) : (
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-[#BBCCD7]/75">
-                    Editable Evidence Slot
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[#BBCCD7]/85">
+                    Key Takeaway
                   </p>
-                  <p className="mt-2 text-xs font-light leading-relaxed text-[#D7E2EA]/60">
-                    Attach real screenshots, Figma frames, dashboards, or slides:
+                  <p className="mt-2.5 text-sm font-light leading-relaxed text-[#D7E2EA]/80">
+                    {project.demonstrates[0]}
                   </p>
-                  <ul className="mt-2 space-y-1 text-xs font-light text-[#D7E2EA]/55">
-                    {project.assetChecklist.slice(0, 3).map((slotItem) => (
-                      <li key={slotItem}>· {slotItem}</li>
-                    ))}
-                  </ul>
+                  {project.teamMembers ? (
+                    <p className="mt-3 text-xs font-light text-[#D7E2EA]/55">
+                      Team: {project.teamMembers.join(', ')}
+                    </p>
+                  ) : null}
                 </div>
               )}
 
               <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#D7E2EA]/10 pt-3">
-                <button
-                  type="button"
-                  onClick={() => onOpenAssetSlot(project.assetSlot)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#BBCCD7] hover:opacity-80"
-                >
-                  <Upload className="h-3.5 w-3.5" />
-                  <span>{media.length > 0 ? 'Manage Media' : 'Upload Media'}</span>
-                </button>
+                {project.modelId ? (
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    className="cursor-pointer text-xs font-medium uppercase tracking-widest text-[#C8B2FF] hover:underline"
+                  >
+                    3D Concept View
+                  </button>
+                ) : (
+                  <span className="text-xs font-light uppercase tracking-wider text-[#D7E2EA]/50">
+                    Case Study
+                  </span>
+                )}
 
                 <span className="text-[11px] font-medium uppercase tracking-widest text-[#646973] tabular-nums">
                   {project.number} / 0{total}
@@ -369,7 +370,6 @@ function StackedProjectCard({
 export function ProjectsSection({
   galleries,
   onSelectProject,
-  onOpenAssetSlot,
 }: ProjectsSectionProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const stackRef = useRef<HTMLDivElement>(null);
@@ -418,7 +418,6 @@ export function ProjectsSection({
                 setExpandedId((prev) => (prev === project.id ? null : project.id))
               }
               onSelectProject={onSelectProject}
-              onOpenAssetSlot={onOpenAssetSlot}
             />
           ))}
         </div>

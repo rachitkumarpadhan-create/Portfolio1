@@ -1,20 +1,18 @@
 import { useEffect } from 'react';
-import { FileText, Upload, X } from 'lucide-react';
-import type { AssetGalleryKey, ExperienceItem } from '../data/rachitData';
-import type { ResolvedMediaItem } from '../hooks/usePortfolioAssets';
+import { FileText, X } from 'lucide-react';
+import type { ExperienceItem } from '../data/rachitData';
+import type { StaticMediaItem } from '../data/siteAssets';
 
 interface ExperienceDetailModalProps {
   experience: ExperienceItem | null;
-  media: ResolvedMediaItem[];
+  media: StaticMediaItem[];
   onClose: () => void;
-  onOpenAssetSlot: (slot: AssetGalleryKey) => void;
 }
 
 export function ExperienceDetailModal({
   experience,
   media,
   onClose,
-  onOpenAssetSlot,
 }: ExperienceDetailModalProps) {
   useEffect(() => {
     if (!experience) return;
@@ -142,69 +140,44 @@ export function ExperienceDetailModal({
           </p>
         </div>
 
-        {/* Editable Real Media Evidence Slot */}
-        {experience.assetSlot ? (
+        {/* Bundled Supporting Artifacts & Screenshots (only shown when files exist) */}
+        {media.length > 0 ? (
           <div className="mt-8 border-t border-[#D7E2EA]/12 pt-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h4 className="text-xs font-semibold uppercase tracking-widest text-[#BBCCD7]">
-                  Supporting Artifacts &amp; Screenshots
-                </h4>
-                <p className="mt-1 text-xs font-light text-[#D7E2EA]/55">
-                  {experience.assetPromptLabel}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  const slot = experience.assetSlot!;
-                  onClose();
-                  onOpenAssetSlot(slot);
-                }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#D7E2EA]/35 px-4 py-2 text-xs font-medium uppercase tracking-widest text-[#D7E2EA] transition-colors hover:bg-[#D7E2EA] hover:text-[#0C0C0C]"
-              >
-                <Upload className="h-3.5 w-3.5" />
-                <span>{media.length > 0 ? 'Manage Media' : 'Upload Artifacts'}</span>
-              </button>
-            </div>
+            <h4 className="text-xs font-semibold uppercase tracking-widest text-[#BBCCD7]">
+              Supporting Artifacts &amp; Screenshots
+            </h4>
 
-            {media.length > 0 ? (
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {media.map((item) => (
-                  <div
-                    key={item.id}
-                    className="overflow-hidden rounded-2xl border border-[#D7E2EA]/15 bg-[#121419]"
-                  >
-                    {item.isPdf ? (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-3 p-4 text-sm text-[#D7E2EA] hover:bg-[#D7E2EA]/5"
-                      >
-                        <FileText className="h-5 w-5 shrink-0 text-[#BBCCD7]" />
-                        <span className="truncate">{item.caption}</span>
-                      </a>
-                    ) : (
-                      <div>
-                        <img
-                          src={item.url}
-                          alt={item.caption}
-                          className="h-44 w-full object-cover"
-                        />
-                        <p className="px-3.5 py-2 text-xs font-light text-[#D7E2EA]/75">
-                          {item.caption}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="mt-4 rounded-2xl border border-dashed border-[#D7E2EA]/20 bg-[#111318] p-6 text-center text-xs font-light text-[#D7E2EA]/55">
-                No verified screenshots uploaded yet — use &ldquo;Upload Artifacts&rdquo; to attach authentic work samples.
-              </div>
-            )}
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {media.map((item) => (
+                <div
+                  key={item.id}
+                  className="overflow-hidden rounded-2xl border border-[#D7E2EA]/15 bg-[#121419]"
+                >
+                  {item.isPdf ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-3 p-4 text-sm text-[#D7E2EA] hover:bg-[#D7E2EA]/5"
+                    >
+                      <FileText className="h-5 w-5 shrink-0 text-[#BBCCD7]" />
+                      <span className="truncate">{item.caption}</span>
+                    </a>
+                  ) : (
+                    <div>
+                      <img
+                        src={item.url}
+                        alt={item.caption}
+                        className="h-44 w-full object-cover"
+                      />
+                      <p className="px-3.5 py-2 text-xs font-light text-[#D7E2EA]/75">
+                        {item.caption}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         ) : null}
       </div>

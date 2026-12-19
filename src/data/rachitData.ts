@@ -98,7 +98,7 @@ export const PROFILE = {
   graduationYear: '2028',
   location: 'India',
   email: 'rachitkumarpadhan95@gmail.com',
-  defaultGithubUrl: 'https://github.com/rachitkumarpadhan-create/Team-AURELIS',
+  defaultGithubUrl: 'https://github.com/rachitkumarpadhan-create',
   rotatingSubtitles: [
     'Building products. Solving problems. Thinking strategically.',
     'Where engineering meets product thinking and business strategy.',

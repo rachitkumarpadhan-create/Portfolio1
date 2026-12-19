@@ -1,12 +1,11 @@
 import { motion } from 'framer-motion';
-import { FileText, Upload } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { FadeIn } from '../components/FadeIn';
-import { LEADERSHIP_ROLES, type AssetGalleryKey } from '../data/rachitData';
-import type { ResolvedMediaItem } from '../hooks/usePortfolioAssets';
+import { LEADERSHIP_ROLES } from '../data/rachitData';
+import type { StaticMediaItem } from '../data/siteAssets';
 
 interface LeadershipSectionProps {
-  educationMedia: ResolvedMediaItem[];
-  onOpenAssetManager: (focusTab?: string | AssetGalleryKey) => void;
+  educationMedia: StaticMediaItem[];
 }
 
 const LEADERSHIP_CARD_THEMES = [
@@ -62,7 +61,6 @@ const LEADERSHIP_CARD_THEMES = [
 
 export function LeadershipSection({
   educationMedia,
-  onOpenAssetManager,
 }: LeadershipSectionProps) {
   return (
     <section
@@ -70,24 +68,13 @@ export function LeadershipSection({
       className="relative w-full border-t border-[#D7E2EA]/12 bg-[#0C0C0C] px-6 py-24 sm:px-8 md:px-10 md:py-32"
     >
       <div className="mx-auto max-w-6xl">
-        <FadeIn delay={0} y={30} className="mb-14 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2
-              className="hero-heading section-heading-font font-bold"
-              style={{ fontSize: 'clamp(2.2rem, 6.4vw, 84px)' }}
-            >
-              Leadership and Responsibility
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onOpenAssetManager('education')}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#D7E2EA]/25 px-4 py-2 text-xs font-medium uppercase tracking-widest text-[#D7E2EA]/85 transition-colors hover:border-[#D7E2EA] hover:text-white"
+        <FadeIn delay={0} y={30} className="mb-14">
+          <h2
+            className="hero-heading section-heading-font font-bold"
+            style={{ fontSize: 'clamp(2.2rem, 6.4vw, 84px)' }}
           >
-            <Upload className="h-3.5 w-3.5" />
-            <span>Upload Event Photos &amp; Certificates</span>
-          </button>
+            Leadership and Responsibility
+          </h2>
         </FadeIn>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
